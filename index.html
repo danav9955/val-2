@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Quicksand', sans-serif; background-color: #fce4ec; }
+        .page { display: none; transform: scale(0.9); opacity: 0; transition: all 0.4s ease-in-out; }
+        .page.active { display: block; transform: scale(1); opacity: 1; }
+        .btn-yes { background-color: #ff4d6d; color: white; transition: all 0.2s; }
+        .btn-yes:hover { background-color: #ff758c; transform: scale(1.05); }
+        .btn-no { background-color: #5c677d; color: white; }
+        .btn-back { background-color: #ffb3c1; color: white; font-size: 0.75rem; padding: 0.5rem 1rem; border-radius: 9999px; margin-top: 1rem; }
+        .gift-box { background: white; border-radius: 1rem; padding: 1.5rem; border: 2px solid #ffebf0; cursor: pointer; transition: transform 0.2s; }
+        .gift-box:hover { transform: translateY(-5px); border-color: #ff4d6d; }
+        .letter-box { max-height: 250px; overflow-y: auto; scrollbar-width: none; border-radius: 1rem; }
+        .letter-box::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 text-center">
+
+    <div class="bg-[#ffebf0] p-8 rounded-[2.5rem] shadow-2xl max-w-sm w-full border-8 border-white relative overflow-hidden">
+        
+        <div id="page1" class="page active">
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNXN6cXp6cXp6cXp6cXp6cXp6cXp6cXp6cXp6cXp6cXp6cXp6cXp6JmVuPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/6X7997IdY7kAAAAi/bubu-dudu-sseeyall.gif" class="h-32 mx-auto mb-4" alt="Bubu Waving">
+            <h1 class="text-2xl font-bold text-gray-800 mb-2">Will you be my Valentine? 🥺</h1>
+            <p class="text-gray-500 text-xs mb-8 italic">Life is a journey, and I want to spend it with you.</p>
+            <div class="flex gap-4">
+                <button onclick="nextPage(2)" class="btn-yes flex-1 py-3 rounded-2xl font-bold shadow-lg">YES</button>
+                <button id="no-btn" onmouseover="moveButton()" class="btn-no flex-1 py-3 rounded-2xl font-bold">NO</button>
+            </div>
+        </div>
+
+        <div id="page2" class="page text-center">
+            <img src="https://media.giphy.com/media/L95W4wv8nnb937YSTi/giphy.gif" class="h-32 mx-auto mb-4" alt="Sad Bear">
+            <h1 class="text-2xl font-bold text-gray-800 mb-2">Think again 🥺</h1>
+            <p class="text-gray-600 text-sm mb-8 font-medium">Are you absolutely sure about this?</p>
+            <button onclick="nextPage(3)" class="btn-yes w-full py-3 rounded-2xl font-bold shadow-lg">YES</button>
+        </div>
+
+        <div id="page3" class="page">
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNXN6cXp6cXp6cXp6cXp6cXp6cXp6cXp6cXp6cXp6cXp6cXp6cXp6JmVuPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/Z_m_X_O-v_YAAAAi/tkthao219-bubududu.gif" class="h-28 mx-auto mb-4">
+            <h2 class="text-xl font-bold text-[#ff4d6d] mb-2">Happy Valentine's Day! 💖</h2>
+            <div class="grid grid-cols-2 gap-4 my-6">
+                <div class="gift-box" onclick="nextPage(5)">
+                    <span class="text-3xl">💌</span>
+                    <p class="text-xs mt-2 font-bold">Letter</p>
+                </div>
+                <div class="gift-box" onclick="nextPage(4)">
+                    <span class="text-3xl">🎁</span>
+                    <p class="text-xs mt-2 font-bold">Gift</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="page4" class="page">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZueXFpZ3R4bmR4bmR4bmR4bmR4bmR4bmR4bmR4bmR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/T_G8-39rX6oAAAAi/bear-cute.gif" class="h-24 mx-auto mb-4">
+            <h2 class="text-xl font-bold text-[#ff4d6d] mb-2 text-center">Unlock Your Gift! 🔐</h2>
+            <div class="space-y-3 text-left py-4">
+                <p class="text-[11px] font-bold text-gray-600">When did we start dating? 👑</p>
+                <button onclick="winGift()" class="w-full text-left p-3 rounded-xl border-2 border-white bg-white text-[10px] hover:border-pink-300">08/09/23</button>
+                <button onclick="alert('Wrong date! ❤️')" class="w-full text-left p-3 rounded-xl border-2 border-white bg-white text-[10px] hover:border-pink-300">08/10/23</button>
+                <button onclick="alert('Close, but no! ❤️')" class="w-full text-left p-3 rounded-xl border-2 border-white bg-white text-[10px] hover:border-pink-300">22/06/23</button>
+            </div>
+            <button onclick="nextPage(3)" class="btn-back">BACK</button>
+        </div>
+
+        <div id="page5" class="page">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZueXFpZ3R4bmR4bmR4bmR4bmR4bmR4bmR4bmR4bmR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/vV_ZpIisWpIAAAAi/giphy.gif" class="h-24 mx-auto mb-4">
+            <h2 class="text-xl font-bold text-[#ff4d6d] mb-4">A Letter For You 🥺</h2>
+            <div class="letter-box bg-white p-6 rounded-2xl text-[11px] text-left text-gray-600 leading-relaxed italic shadow-inner">
+                Hey Moon,<br><br>
+                I don’t think words will ever be enough to explain how much you mean to me. From the moment you came into my life, everything started feeling warmer and more beautiful.<br><br>
+                You’re my safe place and my favorite thought. My heart is yours—today, tomorrow, and always.<br><br>
+                Forever yours, ❤️
+            </div>
+            <button onclick="nextPage(3)" class="btn-back">BACK</button>
+        </div>
+
+        <div id="page6" class="page">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZueXFpZ3R4bmR4bmR4bmR4bmR4bmR4bmR4bmR4bmR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/YpsX6qW6e84AAAAi/giphy.gif" class="h-32 mx-auto mb-4">
+            <h2 class="text-2xl font-bold text-[#ff4d6d] mb-2">You Won! 🏆</h2>
+            <p class="text-gray-600 text-sm mb-6 px-2">A little something for someone who makes time stop.</p>
+            <a href="https://www.myntra.com/watches/michael+kors/michael-kors-pyper-women-white-analogue-watch-mk2741/7371099/buy" target="_blank" class="inline-block bg-[#ff4d6d] text-white px-8 py-4 rounded-3xl font-bold shadow-lg hover:bg-[#ff758c] transition-all transform hover:scale-105">
+                <span class="text-lg">VIEW MY GIFT ⌚</span>
+                <p class="text-[10px] font-medium opacity-90 mt-1 uppercase italic tracking-tighter">Will be sent to your address soon!</p>
+            </a>
+            <div class="mt-6">
+                <button onclick="nextPage(3)" class="btn-back">BACK</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            setTimeout(() => {
+                const target = document.getElementById('page' + num);
+                if (target) target.classList.add('active');
+                if(num === 3) confetti({ particleCount: 100, spread: 70 });
+            }, 50);
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function winGift() {
+            confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+            setTimeout(() => { nextPage(6); }, 500);
+        }
+    </script>
+</body>
+</html>
